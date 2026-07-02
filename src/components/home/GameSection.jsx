@@ -27,6 +27,7 @@ const GameSection = ({ title, games, id, layout = "slider", hideHeader = false }
   const [loadingProgress, setLoadingProgress] = useState(0)
   const [popupSearch, setPopupSearch] = useState("")
   const [selectedGame, setSelectedGame] = useState(null)
+  const [mobilePreviewGame, setMobilePreviewGame] = useState(null)
   const swiperRef = useRef(null)
 
   const popupParam = searchParams.get("show_all")
@@ -65,6 +66,14 @@ const GameSection = ({ title, games, id, layout = "slider", hideHeader = false }
       prev.delete("show_all")
       return prev
     })
+  }
+
+  const isMobileViewport = () =>
+    typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches
+
+  const openMobilePreview = (game) => {
+    setSelectedGame(game)
+    setMobilePreviewGame(game)
   }
 
   useEffect(() => {
@@ -114,6 +123,7 @@ const GameSection = ({ title, games, id, layout = "slider", hideHeader = false }
   }
 
   const handleGameClick = (game) => {
+    setMobilePreviewGame(null)
     const authSecretKey = localStorage.getItem("auth_secret_key")
     if (!authSecretKey) {
       setShowLogin(true)
@@ -326,7 +336,13 @@ const GameSection = ({ title, games, id, layout = "slider", hideHeader = false }
             <div
               key={index}
               className="flex flex-col group cursor-pointer"
-              onClick={() => handleGameClick(game)}
+              onClick={() => {
+                if (isMobileViewport()) {
+                  openMobilePreview(game)
+                } else {
+                  handleGameClick(game)
+                }
+              }}
             >
               <div className="relative aspect-[4/5] rounded-xl overflow-hidden p-[1px] bg-gradient-to-br from-white/10 via-transparent to-white/5 transition-all duration-500 group-hover:from-brand/50 group-hover:to-brand/20 group-hover:-translate-y-1">
                 <div className="relative w-full h-full rounded-[11px] overflow-hidden bg-gray-100 dark:bg-white/5">
@@ -381,8 +397,8 @@ const GameSection = ({ title, games, id, layout = "slider", hideHeader = false }
                   <div
                     className={`lobby-game-card${selectedGame?.["Game UID"] === game["Game UID"] || (!selectedGame && index === 0) ? " gs-card-active" : ""}`}
                     onClick={() => {
-                      if (window.innerWidth <= 768) {
-                        handleGameClick(game);
+                      if (isMobileViewport()) {
+                        openMobilePreview(game);
                       } else {
                         setSelectedGame(game);
                       }
@@ -472,7 +488,13 @@ const GameSection = ({ title, games, id, layout = "slider", hideHeader = false }
                         key={`${game["Game UID"] || game["Game Name"]}-${index}`}
                         type="button"
                         className="see-all-lobby-card"
-                        onClick={() => handleGameClick(game)}
+                        onClick={() => {
+                          if (isMobileViewport()) {
+                            openMobilePreview(game)
+                          } else {
+                            handleGameClick(game)
+                          }
+                        }}
                       >
                         <span className="see-all-card-image">
                           <img
@@ -504,6 +526,30 @@ const GameSection = ({ title, games, id, layout = "slider", hideHeader = false }
         )}
 
       {/* ── Confirm / Error Popup ── */}
+      {mobilePreviewGame &&
+        createPortal(
+          <div
+            className="mobile-game-preview-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${mobilePreviewGame["Game Name"]} game preview`}
+            onClick={() => setMobilePreviewGame(null)}
+          >
+            <div className="mobile-game-preview-shell" onClick={(event) => event.stopPropagation()}>
+              <button
+                type="button"
+                className="mobile-game-preview-close"
+                aria-label="Close game preview"
+                onClick={() => setMobilePreviewGame(null)}
+              >
+                <FaTimes />
+              </button>
+              <GameDetailPanel game={mobilePreviewGame} />
+            </div>
+          </div>,
+          document.body,
+        )}
+
       {confirmPopup.show && createPortal(
         <div className="game-launch-overlay">
           <div className="game-launch-card animate-fadeInUp">

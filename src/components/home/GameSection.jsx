@@ -191,6 +191,8 @@ const GameSection = ({ title, games, id, layout = "slider", hideHeader = false }
     if (!game) return null;
     const tag = game["Game Tag"] || ""
     const provider = game["Game Provider"] || game["provider"] || ""
+    const gameType = game["Game Type"] || game["type"] || ""
+    const byline = provider || gameType || "CasinoLive"
     const rtp = game["RTP"] || game["rtp"] || "96.8%"
     const minBet = game["Min Bet"] || game["min_bet"] || "₹10"
     const maxBet = game["Max Bet"] || game["max_bet"] || "₹1M"
@@ -225,11 +227,22 @@ const GameSection = ({ title, games, id, layout = "slider", hideHeader = false }
                 <span className="gs-detail-tag gs-detail-tag-provider">{provider}</span>
               )}
             </div>
-            <h3 className="text-[22px] md:text-[24px] font-black leading-tight tracking-tight drop-shadow-lg m-0" style={{ fontFamily: FONTS.head, color: '#ffffff' }}>
+            <h3
+              className="gs-detail-game-name text-[22px] md:text-[24px] font-black leading-tight tracking-tight m-0"
+              style={{
+                fontFamily: FONTS.head,
+                color: '#ffffff',
+                WebkitTextFillColor: '#ffffff',
+                opacity: 1,
+                position: 'relative',
+                zIndex: 30,
+                textShadow: '0 2px 10px rgba(0,0,0,0.75)',
+              }}
+            >
               {game["Game Name"]}
             </h3>
-            <p className="text-[11px] font-medium flex items-center gap-2 m-0 drop-shadow-md" style={{ color: '#ffffff' }}>
-              by {provider || "Casino Live"}
+            <p className="gs-detail-game-type text-[11px] font-medium flex items-center gap-2 m-0 drop-shadow-md" style={{ color: '#ffffff', WebkitTextFillColor: '#ffffff', opacity: 1 }}>
+              by {byline}
               {isLive && <span className="gs-live-dot"><span />LIVE</span>}
             </p>
           </div>

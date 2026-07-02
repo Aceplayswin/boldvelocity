@@ -9433,6 +9433,14 @@ body.menu-open .es-chat-iconButton {
   font-weight: 500;
 }
 
+.gs-detail-panel .gs-detail-game-name,
+.gs-detail-panel .gs-detail-game-type {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+
 .gs-detail-stats {
   display: flex;
   gap: 12px;

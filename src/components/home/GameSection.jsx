@@ -216,20 +216,19 @@ const GameSection = ({ title, games, id, layout = "slider", hideHeader = false }
 
         {/* Content Overlay */}
         <div className="relative z-20 flex flex-col justify-end h-full p-4 w-full md:w-[85%]">
-          {/* Header: Tags & Titles */}
           <div className="flex flex-col gap-1 mb-3">
             <div className="flex flex-wrap gap-1.5 mb-1">
               {tag && (
-                <span className={`gs-tag gs-tag-${tag.toLowerCase().replace(/\s/g, "-")}`}>{tag}</span>
+                <span className={`gs-detail-tag gs-detail-tag-${tag.toLowerCase().replace(/\s/g, "-")}`}>{tag}</span>
               )}
               {provider && (
-                <span className="gs-tag gs-tag-provider">{provider}</span>
+                <span className="gs-detail-tag gs-detail-tag-provider">{provider}</span>
               )}
             </div>
-            <h3 className="text-[22px] md:text-[24px] font-black !text-white leading-tight tracking-tight drop-shadow-lg m-0" style={{ fontFamily: FONTS.head }}>
+            <h3 className="text-[22px] md:text-[24px] font-black leading-tight tracking-tight drop-shadow-lg m-0" style={{ fontFamily: FONTS.head, color: '#ffffff' }}>
               {game["Game Name"]}
             </h3>
-            <p className="text-[11px] font-medium !text-slate-300 flex items-center gap-2 m-0 drop-shadow-md">
+            <p className="text-[11px] font-medium flex items-center gap-2 m-0 drop-shadow-md" style={{ color: '#ffffff' }}>
               by {provider || "Casino Live"}
               {isLive && <span className="gs-live-dot"><span />LIVE</span>}
             </p>
@@ -238,20 +237,20 @@ const GameSection = ({ title, games, id, layout = "slider", hideHeader = false }
           {/* Stats Row */}
           <div className="flex flex-wrap gap-2 mb-3.5">
             <div className="flex flex-col items-center justify-center bg-white/10 backdrop-blur-md border border-white/10 rounded-[10px] px-3 py-1.5 min-w-[50px] shadow-sm">
-              <span className="text-[12px] font-extrabold !text-white leading-tight">{rtp}</span>
-              <span className="text-[9px] font-bold !text-slate-400 uppercase tracking-wider mt-0.5">RTP</span>
+              <span className="text-[12px] font-extrabold leading-tight" style={{ color: '#D4AF37' }}>{rtp}</span>
+              <span className="text-[9px] font-bold uppercase tracking-wider mt-0.5" style={{ color: 'rgba(255, 255, 255, 0.6)' }}>RTP</span>
             </div>
             <div className="flex flex-col items-center justify-center bg-white/10 backdrop-blur-md border border-white/10 rounded-[10px] px-3 py-1.5 min-w-[50px] shadow-sm">
-              <span className="text-[12px] font-extrabold !text-white leading-tight">{volatility}</span>
-              <span className="text-[9px] font-bold !text-slate-400 uppercase tracking-wider mt-0.5">Volat</span>
+              <span className="text-[12px] font-extrabold leading-tight" style={{ color: '#D4AF37' }}>{volatility}</span>
+              <span className="text-[9px] font-bold uppercase tracking-wider mt-0.5" style={{ color: 'rgba(255, 255, 255, 0.6)' }}>Volat</span>
             </div>
             <div className="flex flex-col items-center justify-center bg-white/10 backdrop-blur-md border border-white/10 rounded-[10px] px-3 py-1.5 min-w-[50px] shadow-sm">
-              <span className="text-[12px] font-extrabold !text-white leading-tight">{minBet}</span>
-              <span className="text-[9px] font-bold !text-slate-400 uppercase tracking-wider mt-0.5">Min Bet</span>
+              <span className="text-[12px] font-extrabold leading-tight" style={{ color: '#D4AF37' }}>{minBet}</span>
+              <span className="text-[9px] font-bold uppercase tracking-wider mt-0.5" style={{ color: 'rgba(255, 255, 255, 0.6)' }}>Min Bet</span>
             </div>
             <div className="flex flex-col items-center justify-center bg-white/10 backdrop-blur-md border border-white/10 rounded-[10px] px-3 py-1.5 min-w-[50px] shadow-sm">
-              <span className="text-[12px] font-extrabold !text-white leading-tight">{rating}★</span>
-              <span className="text-[9px] font-bold !text-slate-400 uppercase tracking-wider mt-0.5">Rating</span>
+              <span className="text-[12px] font-extrabold leading-tight" style={{ color: '#D4AF37' }}>{rating}★</span>
+              <span className="text-[9px] font-bold uppercase tracking-wider mt-0.5" style={{ color: 'rgba(255, 255, 255, 0.6)' }}>Rating</span>
             </div>
           </div>
 

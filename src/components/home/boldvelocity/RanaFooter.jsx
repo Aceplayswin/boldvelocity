@@ -12,7 +12,7 @@ const RanaFooter = () => {
   const { accountInfo } = useSite();
   const { isInstalled, isInstallable, installApp, platform } = usePWAInstall();
 
-  const siteName = accountInfo?.service_site_name || 'velplay365';
+  const siteName = accountInfo?.service_site_name || 'boldvelocity';
   const logoUrl = accountInfo?.service_site_logo?.startsWith('http')
     ? accountInfo.service_site_logo
     : (!accountInfo?.service_site_logo ? '/banner/image.png' : `${BASE_URL}${accountInfo.service_site_logo}`);
@@ -29,7 +29,7 @@ const RanaFooter = () => {
     }
 
     if (platform === 'android') {
-      window.open(accountInfo?.service_app_download_url || '/velplay365.apk', '_blank', 'noopener,noreferrer');
+      window.open(accountInfo?.service_app_download_url || '/boldvelocity.apk', '_blank', 'noopener,noreferrer');
       return;
     }
 

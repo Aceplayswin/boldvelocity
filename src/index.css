@@ -413,7 +413,7 @@ html.light .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   animation-play-state: paused !important;
 }
 
-/* Casino page: aligned with the velplay365 home theme */
+/* Casino page: aligned with the boldvelocity home theme */
 .casino-page-shell {
   background:
     radial-gradient(circle at 18% 0%, rgba(29, 78, 216, 0.16), transparent 28%),
@@ -9319,15 +9319,18 @@ body.menu-open .es-chat-iconButton {
   color: #756f8f !important;
   -webkit-text-fill-color: #756f8f !important;
 }
+
 /* Custom Global Highlight & Selection Colors */
 ::selection {
   background-color: #D4AF37;
   color: #fff;
 }
+
 ::-moz-selection {
   background-color: #D4AF37;
   color: #fff;
 }
+
 * {
   -webkit-tap-highlight-color: rgba(212, 175, 55, 0.2) !important;
 }
@@ -9376,7 +9379,7 @@ body.menu-open .es-chat-iconButton {
 .gs-detail-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(15,20,34,0.95) 0%, rgba(15,20,34,0.7) 60%, rgba(15,20,34,0.4) 100%);
+  background: linear-gradient(to top, rgba(15, 20, 34, 0.95) 0%, rgba(15, 20, 34, 0.7) 60%, rgba(15, 20, 34, 0.4) 100%);
   z-index: 1;
 }
 
@@ -9492,6 +9495,7 @@ body.menu-open .es-chat-iconButton {
   box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
   transition: transform 0.2s, box-shadow 0.2s;
 }
+
 .gs-btn-play:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 28px rgba(212, 175, 55, 0.3);
@@ -9509,6 +9513,7 @@ body.menu-open .es-chat-iconButton {
   cursor: pointer;
   transition: background 0.2s;
 }
+
 .gs-btn-demo:hover {
   background: rgba(255, 255, 255, 0.1);
 }
@@ -9543,11 +9548,11 @@ body.menu-open .es-chat-iconButton {
 
 @media (max-width: 768px) {
   .live-toast-wrapper {
-    bottom: 80px; /* Above the mobile nav footer */
+    bottom: 80px;
+    /* Above the mobile nav footer */
     left: 12px;
     right: 12px;
-    align-items: center; /* Center them on mobile for better look */
+    align-items: center;
+    /* Center them on mobile for better look */
   }
 }
-
-

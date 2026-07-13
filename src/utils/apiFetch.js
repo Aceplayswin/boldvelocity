@@ -8,7 +8,7 @@
 import { API_URL } from './constants';
 
 /**
- * Make an API request with guaranteed token delivery.
+ * Make an API request with guaranteed token delivery. 
  * 
  * @param {string} route - The backend route name (e.g. "route-account-info")
  * @param {object} options - Fetch options (method, body, etc.)

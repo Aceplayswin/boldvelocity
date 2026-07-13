@@ -19055,6 +19055,33 @@ body.category-page-scroll #root {
     font-size: 12px !important;
     line-height: 1 !important;
   }
+
+  .rana-layout.category-route .latest-news-marquee {
+    display: flex !important;
+    min-height: 34px !important;
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+    padding: 0 10px !important;
+    gap: 8px !important;
+    border-radius: 14px !important;
+  }
+
+  .rana-layout.category-route .latest-news-label {
+    min-height: 22px !important;
+    padding: 0 7px 0 5px !important;
+    gap: 5px !important;
+    font-size: 7px !important;
+  }
+
+  .rana-layout.category-route .latest-news-label i {
+    width: 16px !important;
+    height: 16px !important;
+    font-size: 9px !important;
+  }
+
+  .rana-layout.category-route .latest-news-item {
+    font-size: 9px !important;
+  }
 }
 
 /* Mobile game card tap opens the shared detail panel as a popup */
